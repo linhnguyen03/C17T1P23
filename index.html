@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary — 30 Words</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1e1a28;
+  --paper:#f4f2f8;
+  --accent:#5c3a8a;
+  --muted:#5a4a70;
+  --border:#c4b8dc;
+  --card:#fff;
+  --success:#2d6a4f;
+  --error:#c0392b
+}
+body{font-family:'Source Sans 3',sans-serif;background:var(--paper);color:var(--ink);font-size:17px}
+h1,h2,h3{font-family:'Playfair Display',serif}
+#app{max-width:700px;margin:0 auto;padding:1.5rem 1rem}
+.header{text-align:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:2px solid var(--border)}
+.header-icon{font-size:42px;margin-bottom:6px}
+.header h1{font-size:27px;color:var(--ink);margin-bottom:4px}
+.header p{color:var(--muted);font-size:16px}
+.tabs{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.5rem}
+.tab{flex:1;padding:11px;font-size:15px;font-weight:600;background:transparent;border:none;cursor:pointer;color:var(--muted);font-family:'Source Sans 3',sans-serif;transition:all .2s}
+.tab.active{background:var(--ink);color:#fff}
+.search-bar input{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:6px;font-size:16px;background:var(--card);font-family:'Source Sans 3',sans-serif;color:var(--ink);margin-bottom:1rem}
+.word-list{display:flex;flex-direction:column;gap:8px}
+.word-entry{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.word-entry:hover{border-color:var(--accent)}
+.word-header{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;gap:10px}
+.word-title{font-family:'Playfair Display',serif;font-size:19px;flex:1}
+.word-pos{font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase;background:#ede8f8;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.word-body{padding:0 16px 15px;border-top:1px solid var(--border);display:none}
+.word-body.open{display:block}
+.definition{font-size:16px;line-height:1.75;margin-top:11px}
+.vi-label{font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:#aaa;margin-top:8px;margin-bottom:1px}
+.vi-translation{font-size:13px;color:#aaa;line-height:1.6;font-style:normal}
+.example{font-size:15px;color:var(--muted);font-style:italic;margin-top:7px;padding-left:12px;border-left:2px solid var(--border)}
+.ox-link{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--accent);margin-top:9px;text-decoration:none}
+.ox-link:hover{text-decoration:underline}
+.fc-progress{font-size:15px;color:var(--muted);text-align:center;margin-bottom:12px}
+.fc-card{perspective:800px;height:260px;margin-bottom:1.5rem;cursor:pointer}
+.fc-inner{width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;position:relative}
+.fc-inner.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;border:1px solid var(--border)}
+.fc-front{background:var(--ink);color:#fff}
+.fc-front h2{font-size:28px;color:#fff;text-align:center;line-height:1.3}
+.fc-front p{font-size:14px;color:rgba(255,255,255,.45);margin-top:8px}
+.fc-back{background:var(--card);transform:rotateY(180deg);overflow:hidden}
+.fc-back .pos{font-size:13px;color:var(--accent);font-weight:600;text-transform:uppercase;margin-bottom:6px}
+.fc-back .def{font-size:14px;color:var(--ink);text-align:center;line-height:1.65}
+.fc-back .vi{font-size:12px;color:#aaa;font-style:normal;text-align:center;margin-top:5px;line-height:1.5}
+.fc-nav{display:flex;gap:8px;justify-content:center}
+.fc-nav button{padding:10px 22px;border:1px solid var(--border);border-radius:6px;background:transparent;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:15px;color:var(--ink)}
+.fc-nav button:hover{background:var(--border)}
+.fc-nav button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.shuffle-btn{display:block;margin:0 auto 1rem;padding:8px 18px;font-size:14px;border:1px solid var(--border);border-radius:6px;background:transparent;cursor:pointer;font-family:'Source Sans 3',sans-serif;color:var(--muted)}
+.shuffle-btn:hover{background:var(--border)}
+.quiz-meta{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-bottom:1rem}
+.progress-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:1.5rem}
+.progress-fill{height:100%;background:var(--accent);transition:width .3s;border-radius:2px}
+.quiz-q{background:var(--ink);color:#fff;border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem}
+.qtype{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.qtext{font-size:16px;line-height:1.65}
+.qword{font-family:'Playfair Display',serif;font-size:21px;color:#fff}
+.choices{display:flex;flex-direction:column;gap:9px;margin-bottom:1rem}
+.choice{padding:13px 16px;border:1px solid var(--border);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px;text-align:left;font-family:'Source Sans 3',sans-serif;color:var(--ink);line-height:1.5;transition:border-color .15s,background .15s}
+.choice:hover{border-color:var(--accent);background:#ede8f8}
+.choice.correct{background:#e8f5ee;border-color:var(--success);color:var(--success);cursor:default}
+.choice.wrong{background:#fdf0ee;border-color:var(--error);color:var(--error);cursor:default}
+.choice.disabled{cursor:default;pointer-events:none}
+.feedback{font-size:15px;padding:11px 15px;border-radius:8px;margin-bottom:1rem;display:none;line-height:1.6}
+.feedback.show{display:block}
+.feedback.correct{background:#e8f5ee;color:var(--success)}
+.feedback.wrong{background:#fdf0ee;color:var(--error)}
+.next-btn{width:100%;padding:12px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif;display:none}
+.next-btn.show{display:block}
+.result-box{text-align:center;padding:2.5rem 2rem;background:var(--card);border-radius:14px;border:1px solid var(--border)}
+.score-big{font-size:64px;font-weight:700;color:var(--accent);font-family:'Playfair Display',serif}
+.result-box h2{font-size:26px;margin-bottom:6px}
+.result-box p{color:var(--muted);font-size:16px;margin:8px 0 1.5rem}
+.restart-btn{padding:12px 30px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <div class="header-icon">📖</div>
+    <h1>Vocabulary — 30 Words</h1>
+    <p>With Vietnamese translations</p>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="tab-glossary" onclick="showTab('glossary')">📖 Glossary</button>
+    <button class="tab" id="tab-flashcards" onclick="showTab('flashcards')">🃏 Flashcards</button>
+    <button class="tab" id="tab-quiz" onclick="showTab('quiz')">✏️ Quiz</button>
+  </div>
+  <div id="glossary-tab"></div>
+  <div id="flashcards-tab" style="display:none"></div>
+  <div id="quiz-tab" style="display:none"></div>
+</div>
+
+<script>
+var WORDS = [
+  {
+    word:"scepticism",pos:"noun",
+    def:"doubt about whether something is true, reliable or will work; a questioning attitude",
+    vi:"(n) Sự hoài nghi — sự nghi ngờ về tính đúng đắn hoặc hiệu quả của điều gì đó; thái độ đặt câu hỏi",
+    ex:"There was widespread scepticism about the project when it was first announced.",
+    quizSentences:[
+      "Her proposal was met with _____ by colleagues who had seen similar ideas fail before.",
+      "Scientific _____ is healthy — it encourages researchers to test claims rigorously before accepting them.",
+      "He greeted the politician's promises with deep _____, having heard similar pledges before every election."
+    ]
+  },
+  {
+    word:"disrepair",pos:"noun",
+    def:"a poor state of condition due to lack of maintenance or care; broken-down condition",
+    vi:"(n) Tình trạng xuống cấp — tình trạng tồi tệ do thiếu bảo trì hoặc chăm sóc",
+    ex:"The historic building had fallen into disrepair and urgently needed restoration funding.",
+    quizSentences:[
+      "The once-grand mansion had fallen into _____ after years of neglect and abandonment.",
+      "Residents complained that the local roads were in a state of serious _____ following the harsh winter.",
+      "The charity works to restore community spaces that have fallen into _____ through lack of funding."
+    ]
+  },
+  {
+    word:"emblematic",pos:"adj",
+    def:"serving as a symbol or typical example of something; representative of a wider issue or quality",
+    vi:"(adj) Mang tính biểu tượng — là biểu tượng hoặc ví dụ điển hình của điều gì đó",
+    ex:"The crumbling factory became emblematic of the wider decline of manufacturing in the region.",
+    quizSentences:[
+      "The abandoned stadium became _____ of the economic collapse that followed the financial crisis.",
+      "Her story is _____ of the challenges faced by many first-generation university students.",
+      "The campaign used a single powerful image that was _____ of the broader environmental movement."
+    ]
+  },
+  {
+    word:"versatile",pos:"adj",
+    def:"able to adapt to many different functions, activities or situations; having many uses",
+    vi:"(adj) Đa năng, linh hoạt — có thể thích ứng với nhiều chức năng, hoạt động hoặc tình huống khác nhau",
+    ex:"The building's versatile design allowed it to be used as a theatre, concert hall and conference centre.",
+    quizSentences:[
+      "She was a _____ performer, equally comfortable in comedy, drama and musical theatre.",
+      "The material is _____ enough to be used in clothing, furniture and industrial applications.",
+      "He was known as a _____ midfielder who could play effectively in several different positions."
+    ]
+  },
+  {
+    word:"conservation",pos:"noun",
+    def:"the protection and careful management of natural environments, historic buildings or resources",
+    vi:"(n) Bảo tồn — việc bảo vệ và quản lý cẩn thận môi trường tự nhiên, công trình lịch sử hoặc tài nguyên",
+    ex:"The building was listed for conservation to protect its historic facade from redevelopment.",
+    quizSentences:[
+      "The organisation raises funds for the _____ of endangered species in tropical rainforests.",
+      "Careful _____ of the original manuscript meant that scholars could read it clearly centuries later.",
+      "The government introduced new _____ laws to protect ancient woodland from development."
+    ]
+  },
+  {
+    word:"imposing",pos:"adj",
+    def:"large, impressive and commanding attention, especially in appearance",
+    vi:"(adj) Uy nghi, đồ sộ — lớn, ấn tượng và thu hút sự chú ý, đặc biệt về ngoại hình",
+    ex:"The imposing stone facade of the concert hall dominated the city's central square.",
+    quizSentences:[
+      "The _____ entrance to the palace was guarded by two large bronze statues.",
+      "She cut an _____ figure on the stage — tall, poised and entirely commanding.",
+      "The _____ cliffs loomed over the tiny boats as they approached the harbour entrance."
+    ]
+  },
+  {
+    word:"acoustics",pos:"noun",
+    def:"the properties or qualities of a room or building that affect how sound is heard within it",
+    vi:"(n) Âm học / Âm thanh học — đặc tính của phòng hoặc toà nhà ảnh hưởng đến cách âm thanh được nghe",
+    ex:"The concert hall was praised for its exceptional acoustics, which enhanced every performance.",
+    quizSentences:[
+      "The architect paid careful attention to the _____ when designing the new opera house.",
+      "The _____ in the old stone church were remarkable, creating a natural reverb that suited choral music perfectly.",
+      "Poor _____ in the lecture theatre made it difficult for students at the back to hear clearly."
+    ]
+  },
+  {
+    word:"progressively",pos:"adv",
+    def:"in a way that happens or develops gradually over time; becoming more so step by step",
+    vi:"(adv) Dần dần, từng bước — theo cách xảy ra hoặc phát triển dần dần theo thời gian",
+    ex:"The building became progressively more run-down as the years passed without maintenance.",
+    quizSentences:[
+      "The patient's condition improved _____ following surgery, with full recovery expected within six months.",
+      "The workload became _____ more demanding as the project deadline approached.",
+      "She became _____ more confident as a public speaker with each performance."
+    ]
+  },
+  {
+    word:"reverting",pos:"verb",
+    def:"going back to a previous state, habit or practice; returning to how things were before",
+    vi:"(v) Quay trở lại — trở về trạng thái, thói quen hoặc thực hành trước đó",
+    ex:"Without ongoing maintenance, the restored building risked reverting to its former state of disrepair.",
+    quizSentences:[
+      "After months of healthy eating, he found himself _____ to old habits under stress.",
+      "The software update introduced new bugs, forcing the team to consider _____ to the previous version.",
+      "Old prejudices have a way of _____ when people are under pressure or feel threatened."
+    ]
+  },
+  {
+    word:"reinforced",pos:"verb",
+    def:"made stronger or more secure; supported or strengthened something structurally or conceptually",
+    vi:"(v) Củng cố, gia cố — làm cho chắc hơn hoặc an toàn hơn; hỗ trợ hoặc tăng cường về mặt cấu trúc hoặc khái niệm",
+    ex:"The original structure was reinforced with steel supports before the restoration could begin.",
+    quizSentences:[
+      "The bridge was _____ with additional steel cables after engineers identified signs of stress in the structure.",
+      "Her confidence was _____ by the positive feedback she received after the presentation.",
+      "Repeated success in the field _____ his belief that patience and precision were more important than speed."
+    ]
+  },
+  {
+    word:"innovative",pos:"adj",
+    def:"introducing or using new ideas, methods or technologies; original and creative in approach",
+    vi:"(adj) Đổi mới, sáng tạo — giới thiệu hoặc sử dụng ý tưởng, phương pháp hoặc công nghệ mới",
+    ex:"The architect was celebrated for an innovative approach that combined historical preservation with modern design.",
+    quizSentences:[
+      "The company's _____ use of recycled materials reduced costs while improving its environmental credentials.",
+      "She received an award for the most _____ teaching method of the year.",
+      "The _____ design of the product won several international awards in its first year on the market."
+    ]
+  },
+  {
+    word:"regenerate",pos:"verb",
+    def:"to bring new life, energy or activity to a place or thing that had declined; to renew or restore",
+    vi:"(v) Tái sinh, phục hồi — mang lại sức sống, năng lượng hoặc hoạt động mới cho nơi đã suy tàn",
+    ex:"The project was designed to regenerate the run-down waterfront district and attract new businesses.",
+    quizSentences:[
+      "The government invested heavily to _____ the deprived former industrial area in the north of the city.",
+      "Certain species of lizard can _____ a lost tail, regrowing it over a period of several months.",
+      "The cultural festival helped to _____ civic pride in a town that had struggled since the factory closure."
+    ]
+  },
+  {
+    word:"compactness",pos:"noun",
+    def:"the quality of being small but well-arranged or efficiently designed; density without waste of space",
+    vi:"(n) Tính gọn nhẹ — đặc tính nhỏ gọn nhưng được sắp xếp tốt hoặc thiết kế hiệu quả",
+    ex:"The compactness of the new design allowed it to fit into the limited space available in the city centre.",
+    quizSentences:[
+      "The _____ of the device made it ideal for travellers who needed to pack light.",
+      "Architects praised the _____ of the layout, which used every square metre efficiently.",
+      "The _____ of the village made it easy to get everywhere on foot within a few minutes."
+    ]
+  },
+  {
+    word:"photovoltaic",pos:"adj",
+    def:"relating to the production of electric current from light, especially sunlight; solar energy technology",
+    vi:"(adj) Quang điện — liên quan đến việc tạo ra dòng điện từ ánh sáng, đặc biệt là ánh sáng mặt trời",
+    ex:"The building's roof was fitted with photovoltaic panels that generated enough electricity to power the entire floor.",
+    quizSentences:[
+      "The school installed _____ cells on its roof as part of a project to reduce its carbon footprint.",
+      "Advances in _____ technology have made solar energy increasingly affordable for domestic use.",
+      "The _____ panels generated surplus electricity that was fed back into the national grid."
+    ]
+  },
+  {
+    word:"inaugurated",pos:"verb",
+    def:"formally opened or established something new, especially with a ceremony; began an official period",
+    vi:"(v) Khánh thành, khai trương — chính thức khai mạc hoặc thành lập điều gì đó mới, thường có lễ kỷ niệm",
+    ex:"The restored concert hall was inaugurated with a gala performance attended by thousands.",
+    quizSentences:[
+      "The president was _____ in a ceremony watched by millions of people around the world.",
+      "The new library was _____ last spring, becoming an immediate focal point for the local community.",
+      "The era of commercial space travel was _____ when the first civilian passengers reached orbit."
+    ]
+  },
+  {
+    word:"resounding",pos:"adj",
+    def:"very great or emphatic; leaving no room for doubt; also describes a loud and echoing sound",
+    vi:"(adj) Vang dội, rõ ràng — rất lớn hoặc quyết đoán; không để lại chỗ cho sự nghi ngờ",
+    ex:"The concert hall's restoration was a resounding success, reviving the cultural life of the entire district.",
+    quizSentences:[
+      "The proposal was rejected by a _____ majority, with only three members voting in favour.",
+      "Her debut novel was a _____ success, selling over a million copies in its first year.",
+      "The team's _____ victory ended months of speculation about their ability to compete at the highest level."
+    ]
+  },
+  {
+    word:"pre-emptive",pos:"adj",
+    def:"done to prevent something undesirable from happening; acting before an anticipated event occurs",
+    vi:"(adj) Đón đầu, phòng ngừa — được thực hiện để ngăn chặn điều không mong muốn xảy ra trước",
+    ex:"The council took pre-emptive action to protect the listed building before developers could submit plans.",
+    quizSentences:[
+      "The company made a _____ announcement before the story broke in the press, hoping to control the narrative.",
+      "The doctor recommended a _____ course of antibiotics given the high risk of infection after the procedure.",
+      "A _____ strike was ordered to neutralise the threat before it could be mobilised against the city."
+    ]
+  },
+  {
+    word:"comprehensively",pos:"adv",
+    def:"in a thorough and complete way; covering all aspects without omission",
+    vi:"(adv) Toàn diện, kỹ lưỡng — theo cách triệt để và đầy đủ; bao quát tất cả các khía cạnh",
+    ex:"The report comprehensively documented every stage of the building's restoration from start to finish.",
+    quizSentences:[
+      "The new policy _____ addresses the concerns raised by staff during the consultation period.",
+      "She was _____ defeated in the election, winning only a small fraction of the votes cast.",
+      "The manual _____ covers every aspect of operating the system, from installation to troubleshooting."
+    ]
+  },
+  {
+    word:"penniless",pos:"adj",
+    def:"having no money at all; completely without financial resources",
+    vi:"(adj) Không có xu nào, trắng tay — hoàn toàn không có tiền; không có bất kỳ tài chính nào",
+    ex:"He arrived in the city penniless and without contacts, yet built a successful business within a decade.",
+    quizSentences:[
+      "She left the relationship _____, having given up her career to support her partner's ambitions.",
+      "The young artist was _____ but full of ambition, working three jobs to fund his first exhibition.",
+      "After the failed investment, he found himself _____ and deeply in debt for the first time in his life."
+    ]
+  },
+  {
+    word:"fugitive",pos:"noun",
+    def:"a person who has escaped from a place or is hiding to avoid capture, especially by the law",
+    vi:"(n) Kẻ trốn chạy — người đã trốn thoát hoặc đang trốn để tránh bị bắt, đặc biệt là trước pháp luật",
+    ex:"The documentary followed the months-long hunt for the fugitive across three countries.",
+    quizSentences:[
+      "The _____ was tracked down to a small town on the border after six months on the run.",
+      "Authorities issued a wanted notice for the _____, warning the public not to approach him.",
+      "As a _____, she lived under a false identity for years, moving between cities to avoid detection."
+    ]
+  },
+  {
+    word:"recollections",pos:"noun",
+    def:"memories or the ability to remember past events; things recalled from memory",
+    vi:"(n) Hồi ức, ký ức — những kỷ niệm hoặc khả năng nhớ lại các sự kiện trong quá khứ",
+    ex:"His recollections of the original building were vivid despite the many decades that had passed.",
+    quizSentences:[
+      "Her _____ of the event differed significantly from those of the other witnesses.",
+      "The memoir was based on personal _____ gathered over a lifetime of public service.",
+      "Childhood _____ are often distorted by emotion and the passage of time."
+    ]
+  },
+  {
+    word:"scoured",pos:"verb",
+    def:"searched a place thoroughly and carefully; also cleaned a surface by rubbing it hard",
+    vi:"(v) Lục soát / Cọ rửa — tìm kiếm kỹ lưỡng; cũng có nghĩa làm sạch bề mặt bằng cách chà mạnh",
+    ex:"Researchers scoured the archives for any surviving photographs of the original interior.",
+    quizSentences:[
+      "She _____ the internet for hours but could not find a reliable source for the statistic she needed.",
+      "The police _____ the surrounding area for evidence after the incident was reported.",
+      "He _____ every bookshop in the city before finally tracking down the out-of-print title he was looking for."
+    ]
+  },
+  {
+    word:"preposterous",pos:"adj",
+    def:"completely ridiculous or absurd; contrary to reason or common sense",
+    vi:"(adj) Vô lý, lố bịch — hoàn toàn buồn cười hoặc vô lý; trái với lý trí hoặc lương tri",
+    ex:"The idea was initially dismissed as preposterous, but it proved to be entirely correct.",
+    quizSentences:[
+      "The suggestion that the meeting had lasted only ten minutes was _____ — everyone knew it had gone on for hours.",
+      "Critics called the plan _____, arguing it would cost ten times the projected budget.",
+      "He found it _____ that anyone could seriously believe the earth was only a few thousand years old."
+    ]
+  },
+  {
+    word:"appalled",pos:"verb",
+    def:"filled with shock, horror or disgust by something; deeply disturbed by what was seen or heard",
+    vi:"(v/adj) Kinh hoàng, phẫn nộ — bị sốc, kinh hãi hoặc ghê tởm bởi điều gì đó",
+    ex:"Residents were appalled when they saw the extent of the damage caused by the overnight vandalism.",
+    quizSentences:[
+      "She was _____ by the conditions in which the workers were expected to operate.",
+      "Campaigners were _____ by the government's decision to cut funding for the programme.",
+      "He was _____ to discover that the report he had signed contained several serious factual errors."
+    ]
+  },
+  {
+    word:"memorialise",pos:"verb",
+    def:"to commemorate someone or something with a lasting tribute, monument or ceremony",
+    vi:"(v) Tưởng niệm, kỷ niệm — tưởng nhớ ai đó hoặc điều gì đó bằng đài tưởng niệm hoặc lễ kỷ niệm lâu dài",
+    ex:"The restored building was inscribed with a plaque to memorialise those who had built it a century earlier.",
+    quizSentences:[
+      "The city decided to _____ the victims of the disaster with a public garden and sculpture.",
+      "A foundation was established to _____ the scientist's contribution to the field.",
+      "The documentary was made to _____ the experiences of those who lived through the conflict."
+    ]
+  },
+  {
+    word:"chivalry",pos:"noun",
+    def:"the medieval knightly code of honour; courteous behaviour, especially of men towards women",
+    vi:"(n) Tinh thần hiệp sĩ — bộ quy tắc danh dự của hiệp sĩ thời trung cổ; hành vi lịch sự, đặc biệt của đàn ông với phụ nữ",
+    ex:"The poem depicted the ideals of chivalry — bravery, loyalty and courtesy in equal measure.",
+    quizSentences:[
+      "Some argue that _____ is outdated, while others see it as a form of genuine respect.",
+      "The knight's code of _____ required him to protect the weak and honour his word at all times.",
+      "He opened the door and offered his seat — small acts of _____ that she found genuinely endearing."
+    ]
+  },
+  {
+    word:"depicting",pos:"verb",
+    def:"showing or representing something in a picture, film or written description",
+    vi:"(v) Miêu tả, khắc hoạ — thể hiện điều gì đó trong tranh, phim hoặc mô tả bằng văn bản",
+    ex:"The mural depicting scenes from the city's industrial past was carefully restored during the renovation.",
+    quizSentences:[
+      "The painting _____ a crowded market scene was considered one of the finest works of the period.",
+      "A series of photographs _____ the destruction caused by the floods was exhibited at the gallery.",
+      "The novel, _____ life in a divided community, won the national fiction prize."
+    ]
+  },
+  {
+    word:"subterfuge",pos:"noun",
+    def:"deceit or trickery used to achieve a goal; a trick or device used to evade or conceal something",
+    vi:"(n) Thủ đoạn lừa đảo — sự lừa dối hoặc mánh khóe được dùng để đạt được mục tiêu",
+    ex:"The documents were obtained through subterfuge — a journalist posing as a member of staff.",
+    quizSentences:[
+      "He gained access to the restricted area through _____, pretending to be a maintenance worker.",
+      "The negotiation broke down when it emerged that one side had been using _____ from the beginning.",
+      "She disliked _____ of any kind and preferred to address problems directly and honestly."
+    ]
+  },
+  {
+    word:"ineffective",pos:"adj",
+    def:"not producing the desired result; failing to achieve what was intended",
+    vi:"(adj) Không hiệu quả — không tạo ra kết quả mong muốn; không đạt được mục tiêu đề ra",
+    ex:"The original treatment proved ineffective, prompting doctors to try a different approach.",
+    quizSentences:[
+      "The warning signs were _____ because they were placed where nobody could see them.",
+      "Critics argued the policy was _____, pointing to data showing no change in the targeted behaviour.",
+      "The insulation was _____ against the extreme cold and had to be replaced with a more robust material."
+    ]
+  },
+  {
+    word:"niggle",pos:"noun",
+    def:"a small worry, doubt or complaint that persists; a minor irritation or cause of discomfort",
+    vi:"(n) Nỗi lo nhỏ, phiền toái nhỏ — mối lo lắng hoặc nghi ngờ dai dẳng; sự khó chịu nhỏ",
+    ex:"Despite the overwhelmingly positive reception, there was a persistent niggle that the budget had been overstated.",
+    quizSentences:[
+      "She had a _____ at the back of her mind that something important had been overlooked.",
+      "The injury was just a _____ rather than anything serious, but the coach kept him out of training as a precaution.",
+      "One small _____ about the contract prevented her from signing until she had spoken to her lawyer."
+    ]
+  }
+];
+
+var currentTab='glossary', filterText='';
+var fcOrder=WORDS.map(function(_,i){return i;}), fcIndex=0, fcFlipped=false;
+var quizQs=[], qIndex=0, qScore=0, qAnswered=false;
+
+function pickRandom(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function showTab(tab){
+  currentTab=tab;
+  ['glossary','flashcards','quiz'].forEach(function(t){
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    document.getElementById(t+'-tab').style.display=t===tab?'block':'none';
+  });
+  if(tab==='glossary'){document.getElementById('glossary-tab').innerHTML='';filterText='';renderGlossary();}
+  else if(tab==='flashcards'){fcIndex=0;fcFlipped=false;renderFlashcard();}
+  else startQuiz();
+}
+
+function renderGlossary(){
+  var tab=document.getElementById('glossary-tab');
+  if(!document.getElementById('word-list-container')){
+    tab.innerHTML='<div class="search-bar"><input type="text" id="glossary-search" placeholder="Search words..." oninput="filterSearch(this.value)"></div><div id="word-list-container" class="word-list"></div>';
+  }
+  renderWordList();
+}
+
+function renderWordList(){
+  var f=filterText;
+  var list=WORDS.filter(function(w){return w.word.toLowerCase().indexOf(f)>-1||w.def.toLowerCase().indexOf(f)>-1||w.vi.toLowerCase().indexOf(f)>-1;});
+  var html='';
+  list.forEach(function(w,i){
+    var slug=encodeURIComponent(w.word.split(' ')[0].toLowerCase());
+    html+='<div class="word-entry" onclick="toggleEntry('+i+')">';
+    html+='<div class="word-header"><span class="word-title">'+w.word+'</span><span class="word-pos">'+w.pos+'</span></div>';
+    html+='<div class="word-body" id="entry-'+i+'">';
+    html+='<div class="definition">'+w.def+'</div>';
+    html+='<div class="vi-label">&#x1F1FB;&#x1F1F3; Ti&#7871;ng Vi&#7879;t</div>';
+    html+='<div class="vi-translation">'+w.vi+'</div>';
+    html+='<div class="example">&ldquo;'+w.ex+'&rdquo;</div>';
+    html+='<a class="ox-link" href="https://www.oxfordlearnersdictionaries.com/definition/english/'+slug+'" target="_blank">View in Oxford Learner\'s Dictionary &#8599;</a>';
+    html+='</div></div>';
+  });
+  var c=document.getElementById('word-list-container');
+  if(c) c.innerHTML=html;
+}
+
+function filterSearch(v){filterText=v.toLowerCase();renderWordList();}
+function toggleEntry(i){var el=document.getElementById('entry-'+i);if(el)el.classList.toggle('open');}
+
+function renderFlashcard(){
+  var w=WORDS[fcOrder[fcIndex]];
+  var html='<div class="fc-progress">'+(fcIndex+1)+' / '+WORDS.length+'</div>';
+  html+='<button class="shuffle-btn" onclick="shuffleFC()">&#x1F500; Shuffle</button>';
+  html+='<div class="fc-card" onclick="flipCard()">';
+  html+='<div class="fc-inner'+(fcFlipped?' flipped':'')+'" id="fcInner">';
+  html+='<div class="fc-face fc-front"><h2>'+w.word+'</h2><p>tap to reveal definition</p></div>';
+  html+='<div class="fc-face fc-back"><div class="pos">'+w.pos+'</div><div class="def">'+w.def+'</div><div class="vi">'+w.vi+'</div></div>';
+  html+='</div></div>';
+  html+='<div class="fc-nav"><button onclick="fcNav(-1)">&#8592; Prev</button><button class="primary" onclick="fcNav(1)">Next &#8594;</button></div>';
+  document.getElementById('flashcards-tab').innerHTML=html;
+}
+
+function flipCard(){fcFlipped=!fcFlipped;var el=document.getElementById('fcInner');if(el)el.classList.toggle('flipped',fcFlipped);}
+function fcNav(d){fcIndex=(fcIndex+d+WORDS.length)%WORDS.length;fcFlipped=false;renderFlashcard();}
+function shuffleFC(){
+  for(var i=fcOrder.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=fcOrder[i];fcOrder[i]=fcOrder[j];fcOrder[j]=t;}
+  fcIndex=0;fcFlipped=false;renderFlashcard();
+}
+
+function startQuiz(){quizQs=buildQuiz();qIndex=0;qScore=0;qAnswered=false;renderQuiz();}
+
+function buildQuiz(){
+  var pool=WORDS.slice().sort(function(){return Math.random()-0.5;}).slice(0,Math.min(15,WORDS.length));
+  var result=[];
+  for(var p=0;p<pool.length;p++){
+    var w=pool[p];
+    var type=Math.random()>.5?'def':'fill';
+    var wrongs=WORDS.filter(function(x){return x.word!==w.word;}).sort(function(){return Math.random()-0.5;}).slice(0,3);
+    if(type==='def'){
+      var opts=[{text:w.def,correct:true}];
+      for(var wi=0;wi<wrongs.length;wi++) opts.push({text:wrongs[wi].def,correct:false});
+      opts.sort(function(){return Math.random()-0.5;});
+      result.push({type:'def',word:w.word,opts:opts,explanation:'"'+w.word+'": '+w.def});
+    } else {
+      var sentence=pickRandom(w.quizSentences);
+      var opts2=[{text:w.word,correct:true}];
+      for(var wi2=0;wi2<wrongs.length;wi2++) opts2.push({text:wrongs[wi2].word,correct:false});
+      opts2.sort(function(){return Math.random()-0.5;});
+      result.push({type:'fill',word:w.word,sentence:sentence,opts:opts2,explanation:'"'+w.word+'": '+w.def});
+    }
+  }
+  return result;
+}
+
+function renderQuiz(){
+  var tab=document.getElementById('quiz-tab');
+  if(qIndex>=quizQs.length){
+    var pct=Math.round(qScore/quizQs.length*100);
+    var msg=pct>=80?'Excellent! You know these words well.':pct>=60?'Good effort! Review the ones you missed.':'Keep studying — try the flashcards and come back!';
+    tab.innerHTML='<div class="result-box"><div class="score-big">'+qScore+'/'+quizQs.length+'</div><h2>Quiz complete!</h2><p>'+msg+'</p><button class="restart-btn" onclick="startQuiz()">Try again</button></div>';
+    return;
+  }
+  var q=quizQs[qIndex];
+  var prog=(qIndex/quizQs.length*100).toFixed(0);
+  var questionText=q.type==='def'
+    ?'What does <span class="qword">'+q.word+'</span> mean?'
+    :'Choose the word that best completes the sentence:<br><br><em>&ldquo;'+q.sentence+'&rdquo;</em>';
+  var choicesHTML='';
+  for(var i=0;i<q.opts.length;i++) choicesHTML+='<button class="choice" id="choice-'+i+'" onclick="answerQuiz('+i+')">'+q.opts[i].text+'</button>';
+  tab.innerHTML=
+    '<div class="quiz-meta"><span>Score: '+qScore+' / '+quizQs.length+'</span><span>Q'+(qIndex+1)+' of '+quizQs.length+'</span></div>'+
+    '<div class="progress-bar"><div class="progress-fill" style="width:'+prog+'%"></div></div>'+
+    '<div class="quiz-q"><div class="qtype">'+(q.type==='def'?'Choose the correct definition':'Fill in the blank')+'</div><div class="qtext">'+questionText+'</div></div>'+
+    '<div class="choices">'+choicesHTML+'</div>'+
+    '<div class="feedback" id="feedback"></div>'+
+    '<button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next question &#8594;</button>';
+}
+
+function answerQuiz(i){
+  if(qAnswered) return;
+  qAnswered=true;
+  var q=quizQs[qIndex];
+  for(var idx=0;idx<q.opts.length;idx++){
+    var btn=document.getElementById('choice-'+idx);
+    if(btn){btn.classList.add('disabled');if(q.opts[idx].correct)btn.classList.add('correct');}
+  }
+  var fb=document.getElementById('feedback'),nb=document.getElementById('nextBtn');
+  if(q.opts[i].correct){
+    qScore++;
+    if(fb){fb.textContent='\u2713 Correct! '+q.explanation;fb.className='feedback correct show';}
+  } else {
+    var chosen=document.getElementById('choice-'+i);
+    if(chosen) chosen.classList.add('wrong');
+    if(fb){fb.textContent='\u2717 Not quite. '+q.explanation;fb.className='feedback wrong show';}
+  }
+  if(nb) nb.classList.add('show');
+  qIndex++;
+}
+
+function nextQuestion(){qAnswered=false;renderQuiz();}
+renderGlossary();
+</script>
+</body>
+</html>
